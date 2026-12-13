@@ -8,6 +8,7 @@ gameListener.addEventListener("click", function (event){
     if(!circle.dataset.size) return;
     console.log("cell:", Number(circle.dataset.cell));
     console.log("size: ", circle.dataset.size);
+    socket.to(code).emit("move", );
 })
 
 socket.on("hello", (text) => {
