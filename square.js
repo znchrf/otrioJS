@@ -1,8 +1,8 @@
 class Square{
     constructor(){
-        big = null;
-        middle = null;
-        small = null;
+        this.big = null;
+        this.middle = null;
+        this.small = null;
     }
     getBig(){
         return big;

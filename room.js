@@ -7,37 +7,41 @@ class Room{
         this.players = [];
         this.colors = ["red", "green", "blue", "yellow"];
         this.availableColors = ["red", "green", "blue", "yellow"];
-        square1 = new Square();
-        square2 = new Square();
-        square3 = new Square();
-        square4 = new Square();
-        square5 = new Square();
-        square6 = new Square();
-        square7 = new Square();
-        square8 = new Square();
-        square9 = new Square();
+        const square1 = new Square();
+        const square2 = new Square();
+        const square3 = new Square();
+        const square4 = new Square();
+        const square5 = new Square();
+        const square6 = new Square();
+        const square7 = new Square();
+        const square8 = new Square();
+        const square9 = new Square();
         this.board = [[square1, square2, square3], [square4, square5, square6], [square7, square8, square9]];
     }
 
     addPlayer(id, name){
-        if(this.players.length == 4){
-            return "room is full"
+        if(this.players.length === 4){
+            return "room is full";
         }
         if(this.players.some((p) => p.name === name)){
             return "name is taken";
         }
 
-        this.players.push(new Player(id, name, this.availableColors[0]));
+        this.players.push(new Player(name, id, this.availableColors[0]));
         this.availableColors.splice(0, 1);
         return null;
     }
     removePlayer(id){
-        this.availableColors.push(this.players.find((p) => p.id == id).getColor());
+        const player = this.players.find((p) => p.id === id);
+        if (!player){
+            return;
+        }
+        this.availableColors.push(player.getColor());
         this.players = this.players.filter((p) => p.id !== id);
     }
 
     isEmpty(){
-        this.players.length === 0;
+        return this.players.length === 0;
     }
 
     getState(){

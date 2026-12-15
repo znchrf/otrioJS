@@ -1,6 +1,7 @@
 class Player{
     constructor(name, id, color){
         this.name = name;
+        this.id = id;
         this.color = color;
         this.availablePieces = {"small": 3, "medium": 3, "big": 3};
     }

@@ -10,12 +10,14 @@
         <h1>Otrio!</h1>
         
         <div id="lobby" class="center">
-            <p><input id="name" placeholder="name"></p>
-            <p><input id="code" placeholder="room code"></p>
+            <p><input id="nameBox" placeholder="name"></p>
+            <p><input id="codeBox" placeholder="room code"></p>
             <p><button id="joinBtn">join room</button></p>
             <p><button id="createBtn">create room</button></p>
+            <p id="lobbyError"></p>
         </div>
         <div id="gameSpace" class="center">
+            <p id="code">code</p>
             <div id="game" class = "container">
                 <div id="big1" class="center circleBig" data-cell="0" data-size="big">
                     <div id="mid1" class="center circleMedium" data-cell="0" data-size="medium">
